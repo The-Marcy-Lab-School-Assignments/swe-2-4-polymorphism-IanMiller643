@@ -50,9 +50,7 @@ const totalArea = shapes.reduce((sum, shape) => sum + shape.getArea(), 0);
 Explain how this code demonstrates **polymorphism**. Why can we call `getArea()` on each shape without checking what type of shape it is?
 
 ## Response 1
-
----
-
+This code demonstrates **polymorphism** with how each **subclass** of the `Shape` class has its own version of `getArea()` without having to change the name of the method. We're able to call `getArea()` on each shape without checking what type of shape it is because despite the **method** names being the same,  `getArea()` returns a different value for the `Circle` and `Square` subclasses.
 ## Prompt 2
 
 Look at this code:
@@ -111,3 +109,51 @@ This code works, but it has some problems. Answer the following:
 3. Explain what would happen if you wanted to add a new `Video` class. Compare how much work it would take with the original code versus your improved version.
 
 ## Response 2
+### Rewritten code: 
+```js
+class Media {
+  constructor(title) {
+    this.title = title;
+  }
+  play() { 
+    return `Playing media: ${this.title}`; 
+  }
+}
+
+class Song extends Media {
+  constructor(title, artist) {
+    super(title);
+    this.artist = artist;
+  }
+  play() {
+    return `♪ Playing "${this.title}" by ${this.artist}`;
+  }
+}
+
+class Podcast extends Media {
+  constructor(title, host) {
+    super(title);
+    this.host = host;
+  }
+  play() {
+    return `🎙️ Playing podcast "${this.title}" hosted by ${this.host}`;
+  }
+}
+
+const playlist = [
+  new Song("Thriller", "Michael Jackson"),
+  new Podcast("CodeNewbie", "Saron Yitbarek"),
+  new Media("voice-memo.mp3")
+];
+
+playlist.forEach(item => {
+    console.log(item.play());
+});
+```
+
+1. In order for the `Song` and `Podcast` classes to use **inheritance**, we use the `extends` keyword followed by the **parent class** name `Media` to access its **properties** and **methods**. **Polymorphism** is then used by changing the names of the **playSong()** method in the `Song` class, and the `playPodcast()` method in the `Podcast` class to the same `play()` method found in the parent class.
+
+2. **Polymorphism** simplifies the code within the `playlist.forEach()` loop by making it so you don't have to check if the `item` within the `playlist` array is an **instance** of the `Song` or `Podcast` class. Since each class uses the same method name, you only need to log `item.play()` to the console.
+
+3. If we wanted to make a new `Video` class, it would **inherit** the **properties** and **methods** of the `Media` Class. We would then create a `creator` property within `constructor` to hold the value of the video's maker and access the title property from `Media` with the `super` keyword. The `play()` method would be overidden in order for it to **return** the proper data for the `Video` class. This is a lot simpler than the original code because we don't have to keep recreating properties and methods, and within the `playlists.forEach()` loop, we don't have to check if the item is an instance of the `Video` class.
+ 
